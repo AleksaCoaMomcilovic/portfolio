@@ -1,0 +1,32 @@
+.mainNav {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  text-decoration: none;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  padding-left: 400px;
+  font-size: 12px;
+}
+
+.navLink {
+  color: rgb(255, 255, 255);
+  text-decoration: none;
+  padding: 5px 8px;
+  transition: padding-left 0.2s ease, transform 0.2s ease;
+}
+
+.activeNavLink {
+  padding-left: 6px;
+  transform: translateX(+15px);
+}
+
+.contactLink {
+  margin-left: auto;
+  color: rgb(255, 30, 30);
+  text-decoration: none;
+  padding: 8px 14px;
+}
