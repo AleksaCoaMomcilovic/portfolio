@@ -6,7 +6,7 @@ export default function Home() {
     <main>
       <div className={styles.headerName}>
         <h1 className={styles.centerHeader}>
-          ALEKSA <br /> MOMCILOVIC I ADDED THIS..!!!
+          ALEKSA <br /> MOMCILOVIC
         </h1>
       </div>
     </main>

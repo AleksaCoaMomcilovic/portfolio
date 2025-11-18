@@ -23,7 +23,7 @@ const TransitionContext = createContext<TransitionContextValue>({
 
 export const usePageTransition = () => useContext(TransitionContext);
 
-export default function PageTransitionProvider({
+export default function PageTransition({
   children,
 }: {
   children: ReactNode;

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 // import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Alfa_Slab_One } from "next/font/google";
-import PageTransitionProvider from "@/components/PageTransition/PageTransition";
+import PageTransition from "@/components/PageTransition/PageTransition";
 import NavBar from "@/components/NavBar/NavBar";
 
 const alfa = Alfa_Slab_One({
@@ -33,12 +33,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={alfa.className}>
-        <PageTransitionProvider>
+        <PageTransition>
           <header>
             <NavBar />
           </header>
           {children}
-        </PageTransitionProvider>
+        </PageTransition>
       </body>
     </html>
   );

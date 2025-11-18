@@ -2,6 +2,7 @@
 import { usePathname } from "next/navigation";
 import TransitionLink from "../TransitionLink/TransitionLink";
 import styles from "./styles.module.css";
+import ScrambleText from "../ScrambleText/ScrambleText";
 
 const navLinks = [
   { href: "/", label: "HOME" },
@@ -35,7 +36,7 @@ export default function NavBar() {
             href={link.href}
             className={linkClass(link.href, "", styles.activeNavLink)}
           >
-            {link.label}
+            <ScrambleText text={link.label} />
           </TransitionLink>
         ))}
       </div>
@@ -45,7 +46,7 @@ export default function NavBar() {
           href={contactLink.href}
           className={linkClass(contactLink.href, styles.contactLink)}
         >
-          {contactLink.label}
+          <ScrambleText text={contactLink.label} />
         </TransitionLink>
       )}
     </nav>
