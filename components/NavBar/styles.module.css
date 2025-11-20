@@ -8,14 +8,13 @@
 .navList {
   display: flex;
   flex-direction: column;
-
-  font-size: 12px;
+  font-size: 22px;
 }
 
 .navLink {
   color: rgb(255, 255, 255);
   text-decoration: none;
-  padding: 5px 8px;
+
   transition: padding-left 0.2s ease, transform 0.2s ease;
 }
 
@@ -29,4 +28,5 @@
   color: rgb(255, 30, 30);
   text-decoration: none;
   padding: 8px 14px;
+  font-size: 25px;
 }

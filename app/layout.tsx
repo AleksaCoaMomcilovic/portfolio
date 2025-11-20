@@ -2,10 +2,16 @@ import type { Metadata } from "next";
 // import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Alfa_Slab_One } from "next/font/google";
+import { Alumni_Sans_Pinstripe } from "next/font/google";
 import PageTransition from "@/components/PageTransition/PageTransition";
 import NavBar from "@/components/NavBar/NavBar";
 
 const alfa = Alfa_Slab_One({
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const alumni = Alumni_Sans_Pinstripe({
   weight: "400",
   subsets: ["latin"],
 });
@@ -32,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={alfa.className}>
+      <body className={alumni.className}>
         <PageTransition>
           <header>
             <NavBar />
