@@ -1,0 +1,33 @@
+.work-stage {
+  position: relative;
+  max-width: 88%;
+  height: auto;
+  aspect-ratio: 12 / 5.7;
+  margin-left: 120px;
+  color-scheme: dark;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #a55353;
+}
+
+.work-card {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #cec9c9;
+  border-radius: 18px;
+  padding: 0;
+  cursor: pointer;
+  transform-origin: left center;
+  transition: transform 1000ms ease-in-out;
+}
+
+.work-card.is-expanded {
+  transform: translateY(-50%) scale(1);
+}
+
+.work-card.is-collapsed {
+  transform: translateY(-50%) scale(0.65);
+}
