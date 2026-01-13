@@ -1,56 +1,45 @@
 "use client";
 
-import Image from "next/image";
-import type { WorkPageContent, ContentfulImage } from "../../../types/pageContent.types";
+import React from "react";
+import Card from "./Card";
+import type {
+  WorkPageContent,
+  ContentfulVideo,
+} from "../../../types/pageContent.types";
+import styles from "./styles.module.scss";
 
-type WorkViewProps = {
+export type WorkViewProps = {
   content: WorkPageContent;
 };
 
-function getImageAlt(image: ContentfulImage | null | undefined, fallback: string) {
-  return image?.alt || image?.title || fallback;
+function getVideoTitle(
+  video: ContentfulVideo | null | undefined,
+  fallback: string
+) {
+  return video?.title || video?.description || fallback;
 }
 
-const WorkView = ({ content }: WorkViewProps) => {
+const WorkView: React.FC<WorkViewProps> = ({ content }) => {
   return (
-    <section className="work-content">
-      {content.headingGallery ? (
-        <div className="work-block">
-          {content.headingGallery.heading ? (
-            <h1>{content.headingGallery.heading}</h1>
-          ) : null}
-          {content.headingGallery.image?.url ? (
-            <Image
-              src={content.headingGallery.image.url}
-              width={content.headingGallery.image.width ?? 1200}
-              height={content.headingGallery.image.height ?? 800}
-              alt={getImageAlt(content.headingGallery.image, "Work image")}
-              priority
-            />
-          ) : null}
-        </div>
-      ) : null}
-      {content.headingBodyGallery ? (
-        <div className="work-block">
-          {content.headingBodyGallery.heading ? (
-            <h2>{content.headingBodyGallery.heading}</h2>
-          ) : null}
-          {content.headingBodyGallery.body ? (
-            <p>{content.headingBodyGallery.body}</p>
-          ) : null}
-          {content.headingBodyGallery.image?.url ? (
-            <Image
-              src={content.headingBodyGallery.image.url}
-              width={content.headingBodyGallery.image.width ?? 1200}
-              height={content.headingBodyGallery.image.height ?? 800}
-              alt={getImageAlt(
-                content.headingBodyGallery.image,
-                "Work image",
+    <section className={styles.workView}>
+      <div className={styles.container}>
+        {content.headingBodyGallery ? (
+          <div className={styles.block}>
+            <Card
+              heading={content.headingBodyGallery.heading}
+              body={content.headingBodyGallery.body}
+              buttonLabel={content.buttonLabel ?? undefined}
+              sideHeading={content.headingBody?.heading}
+              sideBody={content.headingBody?.body}
+              video={content.headingBodyGallery.video}
+              videoTitle={getVideoTitle(
+                content.headingBodyGallery.video,
+                "Work video"
               )}
             />
-          ) : null}
-        </div>
-      ) : null}
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 };

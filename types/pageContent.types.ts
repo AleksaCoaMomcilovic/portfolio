@@ -1,23 +1,22 @@
-export type ContentfulImage = {
+export type ContentfulVideo = {
   url: string;
-  width: number | null;
-  height: number | null;
-  alt: string;
   title: string;
-};
-
-export type HeadingGalleryContent = {
-  heading: string;
-  image: ContentfulImage | null;
+  description: string;
 };
 
 export type HeadingBodyGalleryContent = {
   heading: string;
   body: string;
-  image: ContentfulImage | null;
+  video: ContentfulVideo | null;
+};
+
+export type HeadingBodyContent = {
+  heading: string;
+  body: string;
 };
 
 export type WorkPageContent = {
-  headingGallery: HeadingGalleryContent | null;
   headingBodyGallery: HeadingBodyGalleryContent | null;
+  buttonLabel: string | null;
+  headingBody: HeadingBodyContent | null;
 };

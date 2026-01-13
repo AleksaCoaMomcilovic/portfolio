@@ -1,4 +1,4 @@
-import type { ContentfulImage } from "../types/pageContent.types";
+import type { ContentfulVideo } from "../types/pageContent.types";
 
 const space = process.env.CONTENTFUL_SPACE_ID;
 const accessToken = process.env.CONTENTFUL_DELIVERY_TOKEN;
@@ -25,10 +25,21 @@ type GraphqlAsset = {
   description?: string | null;
 };
 
-export async function fetchContentful<T>(
-  query: string,
-  variables?: Record<string, unknown>,
+type ContentfulRequestOptions = {
+  variables?: Record<string, unknown>;
+  revalidate?: number;
+};
+
+export async function performContentfulRequest<T>(
+  query: string | undefined,
+  options: ContentfulRequestOptions = {},
 ): Promise<T> {
+  if (!query) {
+    throw new Error("Query cannot be undefined");
+  }
+
+  const { variables, revalidate = 60 } = options;
+
   const response = await fetch(contentfulGraphqlEndpoint, {
     method: "POST",
     headers: {
@@ -36,7 +47,7 @@ export async function fetchContentful<T>(
       Authorization: `Bearer ${accessToken}`,
     },
     body: JSON.stringify({ query, variables }),
-    next: { revalidate: 60 },
+    next: { revalidate },
   });
 
   if (!response.ok) {
@@ -57,9 +68,16 @@ export async function fetchContentful<T>(
   return payload.data;
 }
 
-export function mapGraphqlAssetToImage(
+export async function fetchContentful<T>(
+  query: string,
+  variables?: Record<string, unknown>,
+): Promise<T> {
+  return performContentfulRequest<T>(query, { variables });
+}
+
+export function mapGraphqlAssetToVideo(
   asset?: GraphqlAsset | null,
-): ContentfulImage | null {
+): ContentfulVideo | null {
   if (!asset?.url) return null;
 
   const url = asset.url.startsWith("//")
@@ -70,9 +88,7 @@ export function mapGraphqlAssetToImage(
 
   return {
     url,
-    width: asset.width ?? null,
-    height: asset.height ?? null,
-    alt: asset.description || asset.title || "",
     title: asset.title || "",
+    description: asset.description || "",
   };
 }
