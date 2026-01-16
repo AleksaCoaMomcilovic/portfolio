@@ -39,6 +39,39 @@ const WorkView: React.FC<WorkViewProps> = ({ content }) => {
             />
           </div>
         ) : null}
+        {content.headingBodyGalleryIon ? (
+          <div className={`${styles.block} ${styles.blockSpacing}`}>
+            <Card
+              heading={content.headingBodyGalleryIon.heading}
+              body={content.headingBodyGalleryIon.body}
+              buttonLabel={content.buttonLabel ?? undefined}
+              sideHeading={content.headingBodyIon?.heading}
+              sideBody={content.headingBodyIon?.body}
+              video={content.headingBodyGalleryIon.video}
+              videoTitle={getVideoTitle(
+                content.headingBodyGalleryIon.video,
+                "Work video"
+              )}
+            />
+          </div>
+        ) : null}
+        {content.headingBodyGalleryWaterfront ? (
+          <div className={`${styles.block} ${styles.blockSpacing}`}>
+            <Card
+              heading={content.headingBodyGalleryWaterfront.heading}
+              body={content.headingBodyGalleryWaterfront.body}
+              buttonLabel={content.buttonLabel ?? undefined}
+              sideHeading={content.headingBodyWaterfront?.heading}
+              sideBody={content.headingBodyWaterfront?.body}
+              video={content.headingBodyGalleryWaterfront.video}
+              videoTitle={getVideoTitle(
+                content.headingBodyGalleryWaterfront.video,
+                "Work video"
+              )}
+              linkUrl="https://www.belgradewaterfront.com/en/"
+            />
+          </div>
+        ) : null}
       </div>
     </section>
   );

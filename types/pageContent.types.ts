@@ -19,4 +19,8 @@ export type WorkPageContent = {
   headingBodyGallery: HeadingBodyGalleryContent | null;
   buttonLabel: string | null;
   headingBody: HeadingBodyContent | null;
+  headingBodyGalleryIon: HeadingBodyGalleryContent | null;
+  headingBodyIon: HeadingBodyContent | null;
+  headingBodyGalleryWaterfront: HeadingBodyGalleryContent | null;
+  headingBodyWaterfront: HeadingBodyContent | null;
 };

@@ -22,7 +22,33 @@ type WorkPageQueryResult = {
       gallery?: GraphqlAsset | null;
     }>;
   };
+  headingBodyGalleryIonCollection?: {
+    items?: Array<{
+      heading?: string | null;
+      body?: string | null;
+      gallery?: GraphqlAsset | null;
+    }>;
+  };
+  headingBodyGalleryWaterfrontCollection?: {
+    items?: Array<{
+      heading?: string | null;
+      body?: string | null;
+      gallery?: GraphqlAsset | null;
+    }>;
+  };
   headingBodyCollection?: {
+    items?: Array<{
+      heading?: string | null;
+      body?: string | null;
+    }>;
+  };
+  headingBodyIonCollection?: {
+    items?: Array<{
+      heading?: string | null;
+      body?: string | null;
+    }>;
+  };
+  headingBodyWaterfrontCollection?: {
     items?: Array<{
       heading?: string | null;
       body?: string | null;
@@ -50,7 +76,41 @@ const WORK_PAGE_QUERY = `
         }
       }
     }
+    headingBodyGalleryIonCollection(limit: 1, preview: $preview) {
+      items {
+        heading
+        body
+        gallery {
+          url
+          title
+          description
+        }
+      }
+    }
+    headingBodyGalleryWaterfrontCollection(limit: 1, preview: $preview) {
+      items {
+        heading
+        body
+        gallery {
+          url
+          title
+          description
+        }
+      }
+    }
     headingBodyCollection(limit: 1, preview: $preview) {
+      items {
+        heading
+        body
+      }
+    }
+    headingBodyIonCollection(limit: 1, preview: $preview) {
+      items {
+        heading
+        body
+      }
+    }
+    headingBodyWaterfrontCollection(limit: 1, preview: $preview) {
       items {
         heading
         body
@@ -76,8 +136,54 @@ function mapHeadingBodyGalleryContent(
   };
 }
 
+function mapHeadingBodyGalleryIonContent(
+  entry?: WorkPageQueryResult["headingBodyGalleryIonCollection"]["items"][number],
+): HeadingBodyGalleryContent | null {
+  if (!entry) return null;
+
+  return {
+    heading: entry.heading ?? "",
+    body: entry.body ?? "",
+    video: mapGraphqlAssetToVideo(entry.gallery),
+  };
+}
+
+function mapHeadingBodyGalleryWaterfrontContent(
+  entry?: WorkPageQueryResult["headingBodyGalleryWaterfrontCollection"]["items"][number],
+): HeadingBodyGalleryContent | null {
+  if (!entry) return null;
+
+  return {
+    heading: entry.heading ?? "",
+    body: entry.body ?? "",
+    video: mapGraphqlAssetToVideo(entry.gallery),
+  };
+}
+
 function mapHeadingBodyContent(
   entry?: WorkPageQueryResult["headingBodyCollection"]["items"][number],
+): HeadingBodyContent | null {
+  if (!entry) return null;
+
+  return {
+    heading: entry.heading ?? "",
+    body: entry.body ?? "",
+  };
+}
+
+function mapHeadingBodyIonContent(
+  entry?: WorkPageQueryResult["headingBodyIonCollection"]["items"][number],
+): HeadingBodyContent | null {
+  if (!entry) return null;
+
+  return {
+    heading: entry.heading ?? "",
+    body: entry.body ?? "",
+  };
+}
+
+function mapHeadingBodyWaterfrontContent(
+  entry?: WorkPageQueryResult["headingBodyWaterfrontCollection"]["items"][number],
 ): HeadingBodyContent | null {
   if (!entry) return null;
 
@@ -97,6 +203,18 @@ const Work = async () => {
     buttonLabel: data.buttonCollection?.items?.[0]?.button ?? null,
     headingBody: mapHeadingBodyContent(
       data.headingBodyCollection?.items?.[0],
+    ),
+    headingBodyGalleryIon: mapHeadingBodyGalleryIonContent(
+      data.headingBodyGalleryIonCollection?.items?.[0],
+    ),
+    headingBodyIon: mapHeadingBodyIonContent(
+      data.headingBodyIonCollection?.items?.[0],
+    ),
+    headingBodyGalleryWaterfront: mapHeadingBodyGalleryWaterfrontContent(
+      data.headingBodyGalleryWaterfrontCollection?.items?.[0],
+    ),
+    headingBodyWaterfront: mapHeadingBodyWaterfrontContent(
+      data.headingBodyWaterfrontCollection?.items?.[0],
     ),
   };
 

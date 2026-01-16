@@ -14,7 +14,7 @@
 .navLink {
   color: rgb(255, 255, 255);
   text-decoration: none;
-
+  padding: 0px;
   transition: padding-left 0.2s ease, transform 0.2s ease;
 }
 

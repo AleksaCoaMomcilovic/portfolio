@@ -12,6 +12,7 @@ type CardProps = {
   sideBody?: string;
   video?: ContentfulVideo | null;
   videoTitle?: string;
+  linkUrl?: string;
 };
 
 const Card = ({
@@ -22,6 +23,7 @@ const Card = ({
   sideBody,
   video,
   videoTitle,
+  linkUrl,
 }: CardProps) => {
   const [collapsed, setCollapsed] = useState(false);
 
@@ -39,7 +41,8 @@ const Card = ({
 
   const handleCardClick = () => {
     if (collapsed) {
-      window.open("https://www.hidonix.com/", "_blank", "noopener,noreferrer");
+      const targetUrl = linkUrl || "https://www.hidonix.com/";
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
       return;
     }
 

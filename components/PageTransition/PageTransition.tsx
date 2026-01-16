@@ -23,11 +23,7 @@ const TransitionContext = createContext<TransitionContextValue>({
 
 export const usePageTransition = () => useContext(TransitionContext);
 
-export default function PageTransition({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function PageTransition({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -81,7 +77,7 @@ export default function PageTransition({
       closingTimeline.current?.kill();
       closingTimeline.current = gsap
         .timeline({
-          defaults: { duration: 1.0, ease: "power4.in" },
+          defaults: { duration: 1.4, ease: "power4.in" },
           onComplete: () => router.push(href),
         })
         .set(overlayRef.current, { pointerEvents: "auto" })
@@ -110,7 +106,7 @@ export default function PageTransition({
 
     revealTimeline.current = gsap
       .timeline({
-        defaults: { duration: 0.9, ease: "power4.out" },
+        defaults: { duration: 1.2, ease: "power4.out" },
         onComplete: () => {
           pendingRoute.current = null;
           setIsAnimating(false);

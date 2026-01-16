@@ -10,7 +10,7 @@
   position: absolute;
   left: 0;
   width: 100%;
-  background: black;
+  background: #111;
 }
 
 .pageTransitionOverlay__bar--top {
