@@ -1,3 +1,11 @@
+export type ContentfulImage = {
+  url: string;
+  width: number | null;
+  height: number | null;
+  alt: string;
+  title: string;
+};
+
 export type ContentfulVideo = {
   url: string;
   title: string;
@@ -15,6 +23,13 @@ export type HeadingBodyContent = {
   body: string;
 };
 
+export type HeadingSubheadingBodyGalleryContent = {
+  heading: string;
+  subheading: string;
+  body: string;
+  image: ContentfulImage | null;
+};
+
 export type WorkPageContent = {
   headingBodyGallery: HeadingBodyGalleryContent | null;
   buttonLabel: string | null;
@@ -23,4 +38,11 @@ export type WorkPageContent = {
   headingBodyIon: HeadingBodyContent | null;
   headingBodyGalleryWaterfront: HeadingBodyGalleryContent | null;
   headingBodyWaterfront: HeadingBodyContent | null;
+};
+
+export type AboutPageContent = {
+  aboutSectionA: HeadingSubheadingBodyGalleryContent | null;
+  aboutSectionB: HeadingSubheadingBodyGalleryContent | null;
+  aboutSectionC: HeadingSubheadingBodyGalleryContent | null;
+  aboutButtonLabel: string | null;
 };

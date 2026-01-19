@@ -1,0 +1,130 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import type { AboutPageContent, ContentfulImage } from "../../../types/pageContent.types";
+import styles from "./styles.module.scss";
+import { Alfa_Slab_One } from "next/font/google";
+
+export type AboutViewProps = {
+  content: AboutPageContent;
+};
+
+const alfa = Alfa_Slab_One({
+  weight: "400",
+  subsets: ["latin"],
+});
+
+function getImageAlt(
+  image: ContentfulImage | null | undefined,
+  fallback: string
+) {
+  return image?.alt || image?.title || fallback;
+}
+
+const AboutView = ({ content }: AboutViewProps) => {
+  const buttonLabel = content.aboutButtonLabel ?? "View";
+
+  return (
+    <section className={styles.aboutView}>
+      <div className={styles.container}>
+        {content.aboutSectionA ? (
+          <div className={styles.block}>
+            {content.aboutSectionA.heading ? (
+              <h2 className={`${styles.sectionHeading} ${alfa.className}`}>
+                {content.aboutSectionA.heading}
+              </h2>
+            ) : null}
+            {content.aboutSectionA.subheading ? (
+              <h3 className={styles.subheading}>
+                {content.aboutSectionA.subheading}
+              </h3>
+            ) : null}
+            {content.aboutSectionA.image?.url ? (
+              <div className={styles.imageWrap}>
+                <Image
+                  className={styles.image}
+                  src={content.aboutSectionA.image.url}
+                  width={content.aboutSectionA.image.width ?? 1200}
+                  height={content.aboutSectionA.image.height ?? 800}
+                  alt={getImageAlt(content.aboutSectionA.image, "About image")}
+                  priority
+                />
+              </div>
+            ) : null}
+            {content.aboutSectionA.body ? (
+              <p className={styles.body}>{content.aboutSectionA.body}</p>
+            ) : null}
+            <Link className={styles.viewButton} href="/about/aboutA">
+              {buttonLabel}
+            </Link>
+          </div>
+        ) : null}
+        {content.aboutSectionB ? (
+          <div className={styles.block}>
+            {content.aboutSectionB.heading ? (
+              <h2 className={`${styles.sectionHeading} ${alfa.className}`}>
+                {content.aboutSectionB.heading}
+              </h2>
+            ) : null}
+            {content.aboutSectionB.subheading ? (
+              <h3 className={styles.subheading}>
+                {content.aboutSectionB.subheading}
+              </h3>
+            ) : null}
+            {content.aboutSectionB.image?.url ? (
+              <div className={styles.imageWrap}>
+                <Image
+                  className={styles.image}
+                  src={content.aboutSectionB.image.url}
+                  width={content.aboutSectionB.image.width ?? 1200}
+                  height={content.aboutSectionB.image.height ?? 800}
+                  alt={getImageAlt(content.aboutSectionB.image, "About image")}
+                />
+              </div>
+            ) : null}
+            {content.aboutSectionB.body ? (
+              <p className={styles.body}>{content.aboutSectionB.body}</p>
+            ) : null}
+            <button className={styles.viewButton} type="button">
+              {buttonLabel}
+            </button>
+          </div>
+        ) : null}
+        {content.aboutSectionC ? (
+          <div className={styles.block}>
+            {content.aboutSectionC.heading ? (
+              <h2 className={`${styles.sectionHeading} ${alfa.className}`}>
+                {content.aboutSectionC.heading}
+              </h2>
+            ) : null}
+            {content.aboutSectionC.subheading ? (
+              <h3 className={styles.subheading}>
+                {content.aboutSectionC.subheading}
+              </h3>
+            ) : null}
+            {content.aboutSectionC.image?.url ? (
+              <div className={styles.imageWrap}>
+                <Image
+                  className={styles.image}
+                  src={content.aboutSectionC.image.url}
+                  width={content.aboutSectionC.image.width ?? 1200}
+                  height={content.aboutSectionC.image.height ?? 800}
+                  alt={getImageAlt(content.aboutSectionC.image, "About image")}
+                />
+              </div>
+            ) : null}
+            {content.aboutSectionC.body ? (
+              <p className={styles.body}>{content.aboutSectionC.body}</p>
+            ) : null}
+            <button className={styles.viewButton} type="button">
+              {buttonLabel}
+            </button>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+};
+
+export default AboutView;

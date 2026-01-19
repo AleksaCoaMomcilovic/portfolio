@@ -1,0 +1,75 @@
+.aboutView {
+  background: transparent;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px;
+  max-width: 89%;
+  margin: 0 auto;
+  margin-top: 150px;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1 1 0;
+}
+
+.sectionHeading {
+  font-size: 2rem;
+  margin: 0;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.subheading {
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  margin: 0;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.imageWrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.image {
+  width: 100%;
+  height: 240px;
+  display: block;
+  object-fit: cover;
+}
+
+.body {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.viewButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #9e978b;
+  border-radius: 999px;
+  padding: 10px 0;
+  font-size: 0.95rem;
+  text-transform: lowercase;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+}

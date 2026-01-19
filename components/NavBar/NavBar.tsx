@@ -13,8 +13,6 @@ const navLinks = [
 
 export default function NavBar() {
   const pathname = usePathname() || "/";
-  const mainLinks = navLinks.filter((link) => link.href !== "/contact");
-  const contactLink = navLinks.find((link) => link.href === "/contact");
 
   const linkClass = (href: string, extraClass = "", activeClassName = "") => {
     const isActive =
@@ -30,25 +28,20 @@ export default function NavBar() {
   return (
     <nav className={styles.mainNav}>
       <div className={styles.navList}>
-        {mainLinks.map((link) => (
+        {navLinks.map((link) => (
           <TransitionLink
             key={link.label}
             href={link.href}
-            className={linkClass(link.href, "", styles.activeNavLink)}
+            className={linkClass(
+              link.href,
+              "",
+              styles.activeNavLink
+            )}
           >
             <ScrambleText text={link.label} />
           </TransitionLink>
         ))}
       </div>
-      {contactLink && (
-        <TransitionLink
-          key={contactLink.label}
-          href={contactLink.href}
-          className={linkClass(contactLink.href, styles.contactLink)}
-        >
-          <ScrambleText text={contactLink.label} />
-        </TransitionLink>
-      )}
     </nav>
   );
 }

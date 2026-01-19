@@ -1,9 +1,9 @@
 .work-stage {
   position: relative;
-  max-width: 88%;
+  max-width: 90%;
   height: auto;
   aspect-ratio: 12 / 5.7;
-  margin-left: 120px;
+  margin: 0 auto;
   color-scheme: dark;
   overflow: hidden;
   border-radius: 18px;
@@ -73,7 +73,9 @@
   padding: 24px;
   opacity: 0;
   transform: translateY(16px) scale(0.98);
-  transition: opacity 320ms ease, transform 360ms ease;
+  transition:
+    opacity 320ms ease,
+    transform 360ms ease;
 }
 
 .work-card__content h3 {

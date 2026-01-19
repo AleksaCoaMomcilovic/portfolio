@@ -1,4 +1,4 @@
-import type { ContentfulVideo } from "../types/pageContent.types";
+import type { ContentfulImage, ContentfulVideo } from "../types/pageContent.types";
 
 const space = process.env.CONTENTFUL_SPACE_ID;
 const accessToken = process.env.CONTENTFUL_DELIVERY_TOKEN;
@@ -90,5 +90,25 @@ export function mapGraphqlAssetToVideo(
     url,
     title: asset.title || "",
     description: asset.description || "",
+  };
+}
+
+export function mapGraphqlAssetToImage(
+  asset?: GraphqlAsset | null,
+): ContentfulImage | null {
+  if (!asset?.url) return null;
+
+  const url = asset.url.startsWith("//")
+    ? `https:${asset.url}`
+    : asset.url.startsWith("http")
+    ? asset.url
+    : `https:${asset.url}`;
+
+  return {
+    url,
+    width: asset.width ?? null,
+    height: asset.height ?? null,
+    alt: asset.description || asset.title || "",
+    title: asset.title || "",
   };
 }

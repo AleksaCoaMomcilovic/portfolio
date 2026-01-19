@@ -1,3 +1,11 @@
+.block {
+  width: 100%;
+}
+
 .blockSpacing {
   margin-top: 110px;
+}
+
+.block:last-child {
+  margin-bottom: 110px;
 }

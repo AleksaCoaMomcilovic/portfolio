@@ -1,32 +1,43 @@
 .mainNav {
+  max-width: 90%;
   width: 100%;
   display: flex;
-  align-items: flex-start;
+  justify-content: center;
   text-decoration: none;
+  margin: 20px auto 100px;
 }
 
 .navList {
   display: flex;
-  flex-direction: column;
-  font-size: 1.8rem;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  font-size: 2.2rem;
+  justify-content: space-between;
 }
 
 .navLink {
   color: rgb(255, 255, 255);
   text-decoration: none;
-  padding: 0px;
-  transition: padding-left 0.2s ease, transform 0.2s ease;
-}
-
-.activeNavLink {
-  padding-left: 6px;
-  transform: translateX(+15px);
 }
 
 .contactLink {
-  margin-left: auto;
   color: rgb(255, 30, 30);
   text-decoration: none;
-  padding: 8px 14px;
-  font-size: 1.8rem;
+  font-size: 2.2rem;
+}
+
+.activeNavLink {
+  display: inline-block;
+  animation: navActiveSlide 700ms ease-out forwards;
+  will-change: transform;
+}
+
+@keyframes navActiveSlide {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(30px);
+  }
 }
