@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import TransitionLink from "../../../components/TransitionLink/TransitionLink";
 import type { AboutPageContent, ContentfulImage } from "../../../types/pageContent.types";
 import styles from "./styles.module.scss";
 import { Alfa_Slab_One } from "next/font/google";
@@ -55,9 +55,9 @@ const AboutView = ({ content }: AboutViewProps) => {
             {content.aboutSectionA.body ? (
               <p className={styles.body}>{content.aboutSectionA.body}</p>
             ) : null}
-            <Link className={styles.viewButton} href="/about/aboutA">
+            <TransitionLink className={styles.viewButton} href="/about/aboutA">
               {buttonLabel}
-            </Link>
+            </TransitionLink>
           </div>
         ) : null}
         {content.aboutSectionB ? (
@@ -86,9 +86,9 @@ const AboutView = ({ content }: AboutViewProps) => {
             {content.aboutSectionB.body ? (
               <p className={styles.body}>{content.aboutSectionB.body}</p>
             ) : null}
-            <button className={styles.viewButton} type="button">
+            <TransitionLink className={styles.viewButton} href="/about/aboutB">
               {buttonLabel}
-            </button>
+            </TransitionLink>
           </div>
         ) : null}
         {content.aboutSectionC ? (
@@ -117,9 +117,9 @@ const AboutView = ({ content }: AboutViewProps) => {
             {content.aboutSectionC.body ? (
               <p className={styles.body}>{content.aboutSectionC.body}</p>
             ) : null}
-            <button className={styles.viewButton} type="button">
+            <TransitionLink className={styles.viewButton} href="/about/aboutC">
               {buttonLabel}
-            </button>
+            </TransitionLink>
           </div>
         ) : null}
       </div>

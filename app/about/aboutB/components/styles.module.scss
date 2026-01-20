@@ -1,0 +1,82 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 100px;
+}
+
+.imageWrap {
+  position: relative;
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.image {
+  object-fit: cover;
+  object-position: center top;
+  display: flex;
+  width: 100%;
+  max-height: 700px;
+}
+
+.heading {
+  position: absolute;
+  inset: 50% 24px auto 24px;
+  transform: translateY(-50%);
+  text-align: center;
+  color: #fff;
+  font-size: 4rem;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+.textBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 90%;
+}
+
+.backRow {
+  width: 90%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.backLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 28px;
+  font-size: 1rem;
+  color: #fff;
+  text-decoration: none;
+  font-size: 2rem;
+}
+
+.backLink::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  transform: rotate(-45deg);
+}
+
+.subheading {
+  margin: 0;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.body {
+  margin: 0;
+  font-size: 1rem;
+  text-align: center;
+  line-height: 1.6;
+}

@@ -13,6 +13,14 @@ const navLinks = [
 
 export default function NavBar() {
   const pathname = usePathname() || "/";
+  const hideNav =
+    pathname.startsWith("/about/aboutA") ||
+    pathname.startsWith("/about/aboutB") ||
+    pathname.startsWith("/about/aboutC");
+
+  if (hideNav) {
+    return null;
+  }
 
   const linkClass = (href: string, extraClass = "", activeClassName = "") => {
     const isActive =
