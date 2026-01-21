@@ -5,10 +5,10 @@
 .container {
   display: flex;
   flex-wrap: wrap;
-  gap: 64px;
-  max-width: 89%;
+  gap: 60px;
+  width: 89%;
   margin: 0 auto;
-  margin-top: 150px;
+  margin-top: 8%;
 }
 
 .block {
@@ -23,6 +23,12 @@
   margin: 0;
   color: #fff;
   text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    transform 320ms ease,
+    opacity 320ms ease;
+  text-align: center;
 }
 
 .subheading {
@@ -31,45 +37,170 @@
   margin: 0;
   color: #fff;
   text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    transform 320ms ease 80ms,
+    opacity 320ms ease 80ms;
+  text-align: center;
 }
 
 .imageWrap {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
 }
 
 .image {
   width: 100%;
-  height: 240px;
+  height: 35vh;
   display: block;
   object-fit: cover;
+  transition: transform 400ms ease;
 }
 
 .body {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 2rem;
   line-height: 1.6;
   color: #fff;
+  text-align: center;
+}
+
+.buttonLg {
+  position: relative;
+  display: inline-flex;
+  padding: 10px 100px;
+  align-items: center;
+  color: #fff;
+  justify-content: center;
+  background-color: #35383b;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px transparent;
+}
+
+.buttonLg::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  background-color: #0f1923;
+}
+
+.buttonLg::after {
+  content: "";
+  display: block;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  background-color: #0f1923;
+  transition: all 0.2s ease;
+}
+
+.buttonSl {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: -1px;
+  left: -8px;
+  width: 0;
+  background-color: #ff4655;
+  transform: skew(-15deg);
+  transition: all 0.2s ease;
+}
+
+.buttonText {
+  position: relative;
 }
 
 .viewButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #9e978b;
-  border-radius: 999px;
-  padding: 10px 0;
-  font-size: 0.95rem;
-  text-transform: lowercase;
-  background: transparent;
+  align-self: center;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  background: none;
   color: #fff;
   cursor: pointer;
+  position: relative;
+  padding: 8px 10px;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: all 0.2s ease;
   text-decoration: none;
+  display: inline-flex;
 }
 
-@media (max-width: 900px) {
-  .container {
-    flex-direction: column;
-  }
+.viewButton::before,
+.viewButton::after {
+  content: "";
+  display: block;
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: calc(50% - 5px);
+  border: 1px solid #7d8082;
+  transition: all 0.15s ease;
+}
+
+.viewButton::before {
+  top: 0;
+  border-bottom-width: 0;
+}
+
+.viewButton::after {
+  bottom: 0;
+  border-top-width: 0;
+}
+
+.viewButton:active,
+.viewButton:focus {
+  outline: none;
+}
+
+.viewButton:active::before,
+.viewButton:active::after {
+  right: 3px;
+  left: 3px;
+}
+
+.viewButton:active::before {
+  top: 3px;
+}
+
+.viewButton:active::after {
+  bottom: 3px;
+}
+.viewButton:hover {
+  color: #0f1923;
+}
+
+.viewButton:hover .buttonSl {
+  width: calc(100% + 15px);
+}
+
+.viewButton:hover .buttonLg::after {
+  background-color: #fff;
+}
+
+.block:has(.viewButton:hover) .sectionHeading,
+.block:has(.viewButton:focus-visible) .sectionHeading {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.block:has(.viewButton:hover) .subheading,
+.block:has(.viewButton:focus-visible) .subheading {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.block:has(.viewButton:hover) .image,
+.block:has(.viewButton:focus-visible) .image {
+  transform: scale(1.1);
 }
