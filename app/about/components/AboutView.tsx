@@ -53,7 +53,9 @@ const AboutView = ({ content }: AboutViewProps) => {
               </div>
             ) : null}
             {content.aboutSectionA.body ? (
-              <p className={styles.body}>{content.aboutSectionA.body}</p>
+              <div className={styles.bodyWrap}>
+                <p className={styles.body}>{content.aboutSectionA.body}</p>
+              </div>
             ) : null}
             <TransitionLink className={styles.viewButton} href="/about/aboutA">
               <span className={styles.buttonLg}>
@@ -87,7 +89,9 @@ const AboutView = ({ content }: AboutViewProps) => {
               </div>
             ) : null}
             {content.aboutSectionB.body ? (
-              <p className={styles.body}>{content.aboutSectionB.body}</p>
+              <div className={styles.bodyWrap}>
+                <p className={styles.body}>{content.aboutSectionB.body}</p>
+              </div>
             ) : null}
             <TransitionLink className={styles.viewButton} href="/about/aboutB">
               <span className={styles.buttonLg}>
@@ -121,7 +125,9 @@ const AboutView = ({ content }: AboutViewProps) => {
               </div>
             ) : null}
             {content.aboutSectionC.body ? (
-              <p className={styles.body}>{content.aboutSectionC.body}</p>
+              <div className={styles.bodyWrap}>
+                <p className={styles.body}>{content.aboutSectionC.body}</p>
+              </div>
             ) : null}
             <TransitionLink className={styles.viewButton} href="/about/aboutC">
               <span className={styles.buttonLg}>

@@ -8,7 +8,10 @@
   gap: 60px;
   width: 89%;
   margin: 0 auto;
-  margin-top: 8%;
+  margin-top: 6%;
+  padding-bottom: 40px;
+  position: relative;
+  --timeline-offset: 18px;
 }
 
 .block {
@@ -16,6 +19,7 @@
   flex-direction: column;
   gap: 24px;
   flex: 1 1 0;
+  position: relative;
 }
 
 .sectionHeading {
@@ -63,7 +67,24 @@
   font-size: 2rem;
   line-height: 1.6;
   color: #fff;
-  text-align: center;
+  text-align: left;
+  margin-left: -22px;
+}
+
+.bodyWrap {
+  position: relative;
+  margin-bottom: var(--timeline-offset);
+  margin-left: -6px;
+}
+
+.bodyWrap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 14px;
+  background: #fff;
+  bottom: calc(-1 * var(--timeline-offset));
 }
 
 .buttonLg {
@@ -134,6 +155,7 @@
   transition: all 0.2s ease;
   text-decoration: none;
   display: inline-flex;
+  margin-top: var(--timeline-offset);
 }
 
 .viewButton::before,
@@ -203,4 +225,20 @@
 .block:has(.viewButton:hover) .image,
 .block:has(.viewButton:focus-visible) .image {
   transform: scale(1.1);
+}
+
+.block::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -60px;
+  bottom: var(--timeline-offset);
+  height: 1px;
+  background: #fff;
+  margin-bottom: 78px;
+  margin-left: -6px;
+}
+
+.block:last-child::after {
+  right: 0;
 }
