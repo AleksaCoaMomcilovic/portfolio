@@ -21,12 +21,6 @@
   text-decoration: none;
 }
 
-.contactLink {
-  color: rgb(255, 30, 30);
-  text-decoration: none;
-  font-size: 2.2rem;
-}
-
 .activeNavLink {
   display: inline-block;
   animation: navActiveSlide 700ms ease-out forwards;
