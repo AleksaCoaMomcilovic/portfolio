@@ -2,6 +2,7 @@ import type { HomePageContent } from "../../types/pageContent.types";
 import styles from "./styles.module.scss";
 import { Alfa_Slab_One } from "next/font/google";
 import TransitionLink from "@/components/TransitionLink/TransitionLink";
+import ScrambleText from "@/components/ScrambleText/ScrambleText";
 
 const alfa = Alfa_Slab_One({
   weight: "400",
@@ -42,17 +43,17 @@ const HomeView = ({ content }: HomeViewProps) => {
             </div>
             <div className={styles.bottomLeft}>
               <TransitionLink href="/about" className={styles.topButton}>
-                {detail.subheading}
+                <ScrambleText text={detail.subheading} />
               </TransitionLink>
             </div>
             <div className={styles.bottomRight}>
               <TransitionLink href="/work" className={styles.topButton}>
-                {detail.body}
+                <ScrambleText text={detail.body} />
               </TransitionLink>
             </div>
             <div className={styles.bottomCenter}>
               <TransitionLink href="/contact" className={styles.topButton}>
-                {detail.button}
+                <ScrambleText text={detail.button} />
               </TransitionLink>
             </div>
           </>

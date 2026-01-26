@@ -19,14 +19,14 @@ type ScrambleTextProps = {
 export default function ScrambleText({
   text,
   className,
-  speed = 0.3,
-  tick = 5,
-  step = 5,
+  speed = 0.55,
+  tick = 3,
+  step = 3,
   overdrive = false,
   seed = 0,
-  scramble = 10,
+  scramble = 6,
   chance = 1,
-  overflow = false,
+  overflow = true,
   playOnMount = false,
 }: ScrambleTextProps) {
   const { ref, replay } = useScramble({
@@ -48,6 +48,7 @@ export default function ScrambleText({
       className={className}
       onMouseOver={replay}
       onFocus={replay}
+      style={{ width: "max-content" }}
     />
   );
 }
