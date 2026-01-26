@@ -8,12 +8,13 @@ const navLinks = [
   { href: "/", label: "HOME" },
   { href: "/about", label: "ABOUT" },
   { href: "/work", label: "WORK" },
-  { href: "/contact", label: "Let's talk" },
+  { href: "/contact", label: "CONTACT" },
 ];
 
 export default function NavBar() {
   const pathname = usePathname() || "/";
   const hideNav =
+    pathname === "/" ||
     pathname.startsWith("/about/aboutA") ||
     pathname.startsWith("/about/aboutB") ||
     pathname.startsWith("/about/aboutC");
@@ -40,11 +41,7 @@ export default function NavBar() {
           <TransitionLink
             key={link.label}
             href={link.href}
-            className={linkClass(
-              link.href,
-              "",
-              styles.activeNavLink
-            )}
+            className={linkClass(link.href, "", styles.activeNavLink)}
           >
             <ScrambleText text={link.label} />
           </TransitionLink>

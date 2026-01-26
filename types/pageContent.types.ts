@@ -23,6 +23,19 @@ export type HeadingBodyContent = {
   body: string;
 };
 
+export type HeadingSubheadingBodyContent = {
+  heading: string;
+  subheading: string;
+  body: string;
+};
+
+export type HeadingSubheadingBodyButtonContent = {
+  heading: string;
+  subheading: string;
+  body: string;
+  button: string;
+};
+
 export type HeadingSubheadingBodyGalleryContent = {
   heading: string;
   subheading: string;
@@ -45,4 +58,9 @@ export type AboutPageContent = {
   aboutSectionB: HeadingSubheadingBodyGalleryContent | null;
   aboutSectionC: HeadingSubheadingBodyGalleryContent | null;
   aboutButtonLabel: string | null;
+};
+
+export type HomePageContent = {
+  headingSubheadingBodyHome: HeadingSubheadingBodyContent | null;
+  headingSubheadingBodyButtonHome: HeadingSubheadingBodyButtonContent | null;
 };
