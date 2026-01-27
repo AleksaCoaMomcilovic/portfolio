@@ -1,0 +1,115 @@
+.contact {
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.frame {
+  position: relative;
+  width: 70%;
+  padding: 80px 32px 72px;
+}
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: lineGrow 1.5s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.frame::before {
+  top: 0;
+}
+
+.frame::after {
+  bottom: 0;
+  animation-delay: 0.15s;
+}
+
+.headerText {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 1.2rem;
+  padding: 12px 0;
+  outline: none;
+}
+
+.input::placeholder {
+  color: #fff;
+  opacity: 0.7;
+}
+
+.message {
+  padding-bottom: 80px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 6px;
+  margin-top: 30px;
+}
+
+.headerText {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.submitButton {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  padding: 0;
+}
+
+.collection {
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+@keyframes lineGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
