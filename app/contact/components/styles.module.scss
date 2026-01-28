@@ -98,6 +98,23 @@
   padding: 0;
 }
 
+.successMessage,
+.errorMessage {
+  text-align: center;
+  font-size: 0.95rem;
+  margin-top: -12px;
+}
+
+.successMessage {
+  color: #b9ffda;
+  font-size: 2rem;
+}
+
+.errorMessage {
+  color: #ffb6b6;
+  font-size: 2rem;
+}
+
 .collection {
   font-size: 0.9rem;
   letter-spacing: 0.18em;
