@@ -52,6 +52,7 @@ const WorkView: React.FC<WorkViewProps> = ({ content }) => {
                 content.headingBodyGalleryIon.video,
                 "Work video"
               )}
+              linkUrl="https://ion.hidonix.com/"
             />
           </div>
         ) : null}

@@ -1,5 +1,7 @@
-import { performContentfulRequest } from "../lib/contentful";
+import { performContentfulRequest, mapGraphqlAssetToVideo } from "../lib/contentful";
 import type {
+  BodyContent,
+  GalleryContent,
   HeadingSubheadingBodyContent,
   HeadingSubheadingBodyButtonContent,
   HomePageContent,
@@ -7,6 +9,15 @@ import type {
 import HomeView from "./home/HomeView";
 
 type HomePageQueryResult = {
+  galleryHomeCollection?: {
+    items?: Array<{
+      gallery?: {
+        url?: string | null;
+        title?: string | null;
+        description?: string | null;
+      } | null;
+    }>;
+  };
   headingSubheadingBodyHomeCollection?: {
     items?: Array<{
       heading?: string | null;
@@ -22,10 +33,24 @@ type HomePageQueryResult = {
       button?: string | null;
     }>;
   };
+  bodyHomeCollection?: {
+    items?: Array<{
+      body?: string | null;
+    }>;
+  };
 };
 
 const HOME_PAGE_QUERY = `
   query HomePage($preview: Boolean = false) {
+    galleryHomeCollection(limit: 1, preview: $preview) {
+      items {
+        gallery {
+          url
+          title
+          description
+        }
+      }
+    }
     headingSubheadingBodyHomeCollection(limit: 1, preview: $preview) {
       items {
         heading
@@ -39,6 +64,11 @@ const HOME_PAGE_QUERY = `
         subheading
         body
         button
+      }
+    }
+    bodyHomeCollection(limit: 1, preview: $preview) {
+      items {
+        body
       }
     }
   }
@@ -69,15 +99,41 @@ function mapHeadingSubheadingBodyButtonContent(
   };
 }
 
+function mapBodyContent(
+  entry?: HomePageQueryResult["bodyHomeCollection"]["items"][number],
+): BodyContent | null {
+  if (!entry) return null;
+
+  return {
+    body: entry.body ?? "",
+  };
+}
+
+function mapGalleryContent(
+  entry?: HomePageQueryResult["galleryHomeCollection"]["items"][number],
+): GalleryContent | null {
+  if (!entry) return null;
+
+  return {
+    video: mapGraphqlAssetToVideo(entry.gallery),
+  };
+}
+
 const Home = async () => {
   const data = await performContentfulRequest<HomePageQueryResult>(HOME_PAGE_QUERY);
 
   const content: HomePageContent = {
+    galleryHome: mapGalleryContent(
+      data.galleryHomeCollection?.items?.[0],
+    ),
     headingSubheadingBodyHome: mapHeadingSubheadingBodyContent(
       data.headingSubheadingBodyHomeCollection?.items?.[0],
     ),
     headingSubheadingBodyButtonHome: mapHeadingSubheadingBodyButtonContent(
       data.headingSubheadingBodyButtonHomeCollection?.items?.[0],
+    ),
+    bodyHome: mapBodyContent(
+      data.bodyHomeCollection?.items?.[0],
     ),
   };
 

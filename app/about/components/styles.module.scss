@@ -85,6 +85,10 @@
   height: 14px;
   background: #fff;
   bottom: calc(-1 * var(--timeline-offset));
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: lineGrowY 1.2s ease forwards;
+  animation-delay: 0.25s;
 }
 
 .buttonLg {
@@ -237,8 +241,30 @@
   background: #fff;
   margin-bottom: 78px;
   margin-left: -6px;
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: lineGrow 1.5s ease forwards;
+  animation-delay: 0.2s;
 }
 
 .block:last-child::after {
   right: 0;
+}
+
+@keyframes lineGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lineGrowY {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }

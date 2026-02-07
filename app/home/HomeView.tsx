@@ -1,6 +1,6 @@
 import type { HomePageContent } from "../../types/pageContent.types";
 import styles from "./styles.module.scss";
-import { Alfa_Slab_One } from "next/font/google";
+import { Alfa_Slab_One, Bebas_Neue } from "next/font/google";
 import TransitionLink from "@/components/TransitionLink/TransitionLink";
 import ScrambleText from "@/components/ScrambleText/ScrambleText";
 
@@ -9,17 +9,34 @@ const alfa = Alfa_Slab_One({
   subsets: ["latin"],
 });
 
+const bebas = Bebas_Neue({
+  weight: "400",
+  subsets: ["latin"],
+});
+
 type HomeViewProps = {
   content: HomePageContent;
 };
 
-const HomeView = ({ content }: HomeViewProps) => {
-  const intro = content.headingSubheadingBodyHome;
-  const detail = content.headingSubheadingBodyButtonHome;
+  const HomeView = ({ content }: HomeViewProps) => {
+    const intro = content.headingSubheadingBodyHome;
+    const detail = content.headingSubheadingBodyButtonHome;
+    const bottomBody = content.bodyHome;
+    const gallery = content.galleryHome;
 
   return (
     <section className={styles.home}>
       <div className={styles.topHalf}>
+        {gallery?.video?.url && (
+          <video
+            className={styles.topVideo}
+            autoPlay
+            muted
+            playsInline
+          >
+            <source src={gallery.video.url} />
+          </video>
+        )}
         {intro && (
           <>
             <div className={styles.topLeft}>
@@ -37,10 +54,16 @@ const HomeView = ({ content }: HomeViewProps) => {
         {detail && (
           <>
             <div className={styles.centerHeading}>
-              <p className={`${styles.topText} ${alfa.className}`}>
+              <p className={`${styles.topText} ${bebas.className}`}>
                 {detail.heading}
               </p>
             </div>
+          </>
+        )}
+      </div>
+      <div className={styles.bottomHalf}>
+        {detail && (
+          <>
             <div className={styles.bottomLeft}>
               <TransitionLink href="/about" className={styles.topButton}>
                 <ScrambleText text={detail.subheading} />
@@ -58,8 +81,12 @@ const HomeView = ({ content }: HomeViewProps) => {
             </div>
           </>
         )}
+        {bottomBody && (
+          <p className={`${styles.bottomText} ${bebas.className}`}>
+            {bottomBody.body}
+          </p>
+        )}
       </div>
-      <div className={styles.bottomHalf} />
     </section>
   );
 };

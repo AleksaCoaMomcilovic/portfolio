@@ -43,6 +43,14 @@ export type HeadingSubheadingBodyGalleryContent = {
   image: ContentfulImage | null;
 };
 
+export type BodyContent = {
+  body: string;
+};
+
+export type GalleryContent = {
+  video: ContentfulVideo | null;
+};
+
 export type HeadingButtonContent = {
   heading: string;
   button: string;
@@ -68,6 +76,8 @@ export type AboutPageContent = {
 export type HomePageContent = {
   headingSubheadingBodyHome: HeadingSubheadingBodyContent | null;
   headingSubheadingBodyButtonHome: HeadingSubheadingBodyButtonContent | null;
+  bodyHome: BodyContent | null;
+  galleryHome: GalleryContent | null;
 };
 
 export type ContactPageContent = {
