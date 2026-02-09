@@ -18,22 +18,17 @@ type HomeViewProps = {
   content: HomePageContent;
 };
 
-  const HomeView = ({ content }: HomeViewProps) => {
-    const intro = content.headingSubheadingBodyHome;
-    const detail = content.headingSubheadingBodyButtonHome;
-    const bottomBody = content.bodyHome;
-    const gallery = content.galleryHome;
+const HomeView = ({ content }: HomeViewProps) => {
+  const intro = content.headingSubheadingBodyHome;
+  const detail = content.headingSubheadingBodyButtonHome;
+  const bottomBody = content.bodyHome;
+  const gallery = content.galleryHome;
 
   return (
     <section className={styles.home}>
       <div className={styles.topHalf}>
         {gallery?.video?.url && (
-          <video
-            className={styles.topVideo}
-            autoPlay
-            muted
-            playsInline
-          >
+          <video className={styles.topVideo} autoPlay muted playsInline loop>
             <source src={gallery.video.url} />
           </video>
         )}

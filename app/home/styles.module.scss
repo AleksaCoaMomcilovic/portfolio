@@ -67,7 +67,7 @@
 
 .centerHeading {
   position: absolute;
-  top: 50%;
+  top: 60%;
   left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
@@ -120,7 +120,7 @@
   color: #fff;
   margin: 0;
   max-width: 60%;
-  font-size: 3rem;
+  font-size: 2rem;
   text-align: center;
   animation: bottomTextDrift 1.8s ease-out both;
   animation-delay: 0.4s;

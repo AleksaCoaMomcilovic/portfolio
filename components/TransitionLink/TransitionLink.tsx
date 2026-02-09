@@ -8,12 +8,16 @@ import { usePathname } from "next/navigation";
 type TransitionLinkProps = LinkProps & {
   children: ReactNode;
   className?: string;
+  beforeTransition?: () => void;
+  delayMs?: number;
 };
 
 export default function TransitionLink({
   href,
   children,
   className,
+  beforeTransition,
+  delayMs = 0,
   ...rest
 }: TransitionLinkProps) {
   const pathname = usePathname();
@@ -40,6 +44,11 @@ export default function TransitionLink({
     }
 
     event.preventDefault();
+    beforeTransition?.();
+    if (delayMs > 0) {
+      window.setTimeout(() => startTransition(href), delayMs);
+      return;
+    }
     startTransition(href);
   };
 

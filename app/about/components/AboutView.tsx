@@ -4,13 +4,18 @@ import Image from "next/image";
 import TransitionLink from "../../../components/TransitionLink/TransitionLink";
 import type { AboutPageContent, ContentfulImage } from "../../../types/pageContent.types";
 import styles from "./styles.module.scss";
-import { Alfa_Slab_One } from "next/font/google";
+import { Alfa_Slab_One, Bebas_Neue } from "next/font/google";
 
 export type AboutViewProps = {
   content: AboutPageContent;
 };
 
 const alfa = Alfa_Slab_One({
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const bebas = Bebas_Neue({
   weight: "400",
   subsets: ["latin"],
 });
@@ -54,7 +59,9 @@ const AboutView = ({ content }: AboutViewProps) => {
             ) : null}
             {content.aboutSectionA.body ? (
               <div className={styles.bodyWrap}>
-                <p className={styles.body}>{content.aboutSectionA.body}</p>
+                <p className={`${styles.body} ${bebas.className}`}>
+                  {content.aboutSectionA.body}
+                </p>
               </div>
             ) : null}
             <TransitionLink className={styles.viewButton} href="/about/aboutA">
@@ -90,7 +97,9 @@ const AboutView = ({ content }: AboutViewProps) => {
             ) : null}
             {content.aboutSectionB.body ? (
               <div className={styles.bodyWrap}>
-                <p className={styles.body}>{content.aboutSectionB.body}</p>
+                <p className={`${styles.body} ${bebas.className}`}>
+                  {content.aboutSectionB.body}
+                </p>
               </div>
             ) : null}
             <TransitionLink className={styles.viewButton} href="/about/aboutB">
@@ -126,7 +135,9 @@ const AboutView = ({ content }: AboutViewProps) => {
             ) : null}
             {content.aboutSectionC.body ? (
               <div className={styles.bodyWrap}>
-                <p className={styles.body}>{content.aboutSectionC.body}</p>
+                <p className={`${styles.body} ${bebas.className}`}>
+                  {content.aboutSectionC.body}
+                </p>
               </div>
             ) : null}
             <TransitionLink className={styles.viewButton} href="/about/aboutC">

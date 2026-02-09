@@ -4,6 +4,7 @@
   align-items: center;
   justify-content: center;
   height: 100vh;
+  position: relative;
 }
 .imageWrap {
   position: relative;
@@ -16,7 +17,7 @@
   object-fit: cover;
   object-position: center top;
   display: flex;
-  height: 60vh;
+  height: 70vh;
 }
 
 .heading {
@@ -24,8 +25,8 @@
   inset: 50% 24px auto 24px;
   transform: translateY(-50%);
   text-align: center;
-  color: #fff;
-  font-size: 4rem;
+  color: #dfdb1d;
+  font-size: 6rem;
   letter-spacing: 0.08em;
   margin: 0;
 }
@@ -38,21 +39,15 @@
   width: 90%;
 }
 
-.backRow {
-  width: 90%;
-  display: flex;
-  justify-content: flex-start;
-}
-
 .backLink {
-  position: relative;
+  position: absolute;
+  left: 6%;
+  bottom: 5%;
   display: inline-flex;
   align-items: center;
   padding-left: 28px;
-  font-size: 1rem;
+  font-size: 5rem;
   color: #fff;
-  text-decoration: none;
-  font-size: 2rem;
 }
 
 .backLink::before {
@@ -72,9 +67,45 @@
   text-align: center;
 }
 
+.backLink.body {
+  font-size: 2rem;
+}
+
 .body {
   margin: 0;
   font-size: 1rem;
   text-align: center;
   line-height: 1.6;
+}
+
+.delayedText {
+  opacity: 0;
+  animation: bottomTextDrift 1.8s ease-out both;
+  animation-delay: 0.4s;
+}
+
+.isExiting .delayedText {
+  animation: bottomTextDriftOut 0.8s ease-in both;
+}
+
+@keyframes bottomTextDrift {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bottomTextDriftOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
 }
