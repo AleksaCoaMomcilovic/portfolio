@@ -39,13 +39,34 @@ const HomeView = ({ content }: HomeViewProps) => {
         {intro && (
           <>
             <div className={styles.topLeft}>
-              <p className={styles.topText}>{intro.heading}</p>
+              <ScrambleText
+                text={intro.heading}
+                className={styles.topText}
+                autoRandom
+                minDelayMs={2000}
+                maxDelayMs={5200}
+                enableHover={false}
+              />
             </div>
             <div className={styles.topCenter}>
-              <p className={styles.topText}>{intro.subheading}</p>
+              <ScrambleText
+                text={intro.subheading}
+                className={styles.topText}
+                autoRandom
+                minDelayMs={2600}
+                maxDelayMs={5600}
+                enableHover={false}
+              />
             </div>
             <div className={styles.topRight}>
-              <p className={styles.topText}>{intro.body}</p>
+              <ScrambleText
+                text={intro.body}
+                className={styles.topText}
+                autoRandom
+                minDelayMs={2200}
+                maxDelayMs={5400}
+                enableHover={false}
+              />
             </div>
           </>
         )}
@@ -53,9 +74,14 @@ const HomeView = ({ content }: HomeViewProps) => {
         {detail && (
           <>
             <div className={styles.centerHeading}>
-              <p className={`${styles.topText} ${bebas.className}`}>
-                {detail.heading}
-              </p>
+              <ScrambleText
+                text={detail.heading}
+                className={`${styles.topText} ${bebas.className}`}
+                autoRandom
+                minDelayMs={2800}
+                maxDelayMs={6200}
+                enableHover={false}
+              />
             </div>
           </>
         )}
