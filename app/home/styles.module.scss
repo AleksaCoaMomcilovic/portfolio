@@ -79,9 +79,6 @@
   top: 16px;
   left: 16px;
   font-size: 3rem;
-  opacity: 0;
-  animation: bottomTextDrift 1s ease-out both;
-  animation-delay: 1s;
 }
 
 .bottomRight {
@@ -89,19 +86,14 @@
   top: 16px;
   right: 16px;
   font-size: 3rem;
-  opacity: 0;
-  animation: bottomTextDrift 1s ease-out both;
-  animation-delay: 2s;
 }
 
 .bottomCenter {
   position: absolute;
+  left: 50%;
   top: 16px;
   transform: translateX(-50%);
   font-size: 3rem;
-  opacity: 0;
-  animation: bottomTextDrift 1s ease-out both;
-  animation-delay: 1.5s;
 }
 
 .topButton {
@@ -122,17 +114,38 @@
   max-width: 60%;
   font-size: 2rem;
   text-align: center;
+  --delayed-x: 0px;
+}
+
+.delayedText {
+  opacity: 0;
+  --delayed-x: 0px;
   animation: bottomTextDrift 1.8s ease-out both;
   animation-delay: 0.4s;
+}
+
+.isExiting .delayedText {
+  animation: bottomTextDriftOut 0.8s ease-in both;
 }
 
 @keyframes bottomTextDrift {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translate(var(--delayed-x, 0), 20px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(var(--delayed-x, 0), 0);
+  }
+}
+
+@keyframes bottomTextDriftOut {
+  from {
+    opacity: 1;
+    transform: translate(var(--delayed-x, 0), 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--delayed-x, 0), 20px);
   }
 }

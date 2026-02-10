@@ -1,8 +1,11 @@
+"use client";
+
 import type { HomePageContent } from "../../types/pageContent.types";
 import styles from "./styles.module.scss";
 import { Alfa_Slab_One, Bebas_Neue } from "next/font/google";
 import TransitionLink from "@/components/TransitionLink/TransitionLink";
 import ScrambleText from "@/components/ScrambleText/ScrambleText";
+import { useState } from "react";
 
 const alfa = Alfa_Slab_One({
   weight: "400",
@@ -23,9 +26,10 @@ const HomeView = ({ content }: HomeViewProps) => {
   const detail = content.headingSubheadingBodyButtonHome;
   const bottomBody = content.bodyHome;
   const gallery = content.galleryHome;
+  const [isExiting, setIsExiting] = useState(false);
 
   return (
-    <section className={styles.home}>
+    <section className={`${styles.home} ${isExiting ? styles.isExiting : ""}`}>
       <div className={styles.topHalf}>
         {gallery?.video?.url && (
           <video className={styles.topVideo} autoPlay muted playsInline loop>
@@ -60,24 +64,41 @@ const HomeView = ({ content }: HomeViewProps) => {
         {detail && (
           <>
             <div className={styles.bottomLeft}>
-              <TransitionLink href="/about" className={styles.topButton}>
+              <TransitionLink
+                href="/about"
+                className={`${styles.topButton} ${styles.delayedText}`}
+                beforeTransition={() => setIsExiting(true)}
+                delayMs={100}
+              >
                 <ScrambleText text={detail.subheading} />
               </TransitionLink>
             </div>
             <div className={styles.bottomRight}>
-              <TransitionLink href="/work" className={styles.topButton}>
+              <TransitionLink
+                href="/work"
+                className={`${styles.topButton} ${styles.delayedText}`}
+                beforeTransition={() => setIsExiting(true)}
+                delayMs={100}
+              >
                 <ScrambleText text={detail.body} />
               </TransitionLink>
             </div>
             <div className={styles.bottomCenter}>
-              <TransitionLink href="/contact" className={styles.topButton}>
+              <TransitionLink
+                href="/contact"
+                className={`${styles.topButton} ${styles.delayedText}`}
+                beforeTransition={() => setIsExiting(true)}
+                delayMs={100}
+              >
                 <ScrambleText text={detail.button} />
               </TransitionLink>
             </div>
           </>
         )}
         {bottomBody && (
-          <p className={`${styles.bottomText} ${bebas.className}`}>
+          <p
+            className={`${styles.bottomText} ${styles.delayedText} ${bebas.className}`}
+          >
             {bottomBody.body}
           </p>
         )}
