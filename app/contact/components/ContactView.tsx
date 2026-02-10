@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import type { ContactPageContent } from "../../../types/pageContent.types";
 import styles from "./styles.module.scss";
 
@@ -20,6 +20,15 @@ const ContactView = ({ content }: ContactViewProps) => {
     "idle",
   );
   const [errorMessage, setErrorMessage] = useState("");
+  const [isExiting, setIsExiting] = useState(false);
+
+  useEffect(() => {
+    const handleTransition = () => setIsExiting(true);
+    window.addEventListener("page-transition-start", handleTransition);
+    return () => {
+      window.removeEventListener("page-transition-start", handleTransition);
+    };
+  }, []);
 
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -56,7 +65,9 @@ const ContactView = ({ content }: ContactViewProps) => {
   };
 
   return (
-    <section className={styles.contact}>
+    <section
+      className={`${styles.contact} ${isExiting ? styles.isExiting : ""}`}
+    >
       <div className={styles.frame}>
         <form className={styles.form} onSubmit={onSubmit}>
           {headingButton && (

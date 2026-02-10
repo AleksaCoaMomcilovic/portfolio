@@ -247,6 +247,27 @@
   animation-delay: 0.2s;
 }
 
+.delayedText {
+  opacity: 0;
+  animation: bottomTextDrift 1.8s ease-out both;
+  animation-delay: 0.4s;
+}
+
+.isExiting .delayedText {
+  animation: bottomTextDriftOut 0.8s ease-in both;
+}
+
+.isExiting .block::after {
+  animation: lineShrink 0.8s ease-in both;
+  animation-delay: 0.1s;
+}
+
+.isExiting .bodyWrap::before {
+  animation: lineShrinkY 0.8s ease-in both;
+  animation-delay: 0.1s;
+  transform-origin: center;
+}
+
 .block:last-child::after {
   right: 0;
 }
@@ -266,5 +287,45 @@
   }
   to {
     transform: scaleY(1);
+  }
+}
+
+@keyframes lineShrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes lineShrinkY {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes bottomTextDrift {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bottomTextDriftOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
   }
 }

@@ -45,6 +45,11 @@ export default function TransitionLink({
 
     event.preventDefault();
     beforeTransition?.();
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("page-transition-start", { detail: { href } }),
+      );
+    }
     if (delayMs > 0) {
       window.setTimeout(() => startTransition(href), delayMs);
       return;

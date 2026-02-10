@@ -35,6 +35,12 @@
   animation-delay: 0.15s;
 }
 
+.isExiting .frame::before,
+.isExiting .frame::after {
+  animation: lineShrink 0.8s ease-in both;
+  animation-delay: 0.1s;
+}
+
 .headerText {
   margin: 0;
   text-transform: uppercase;
@@ -128,5 +134,14 @@
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+@keyframes lineShrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
   }
 }

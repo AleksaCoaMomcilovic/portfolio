@@ -2,9 +2,13 @@
 
 import Image from "next/image";
 import TransitionLink from "../../../components/TransitionLink/TransitionLink";
-import type { AboutPageContent, ContentfulImage } from "../../../types/pageContent.types";
+import type {
+  AboutPageContent,
+  ContentfulImage,
+} from "../../../types/pageContent.types";
 import styles from "./styles.module.scss";
 import { Alfa_Slab_One, Bebas_Neue } from "next/font/google";
+import { useEffect, useState } from "react";
 
 export type AboutViewProps = {
   content: AboutPageContent;
@@ -29,9 +33,20 @@ function getImageAlt(
 
 const AboutView = ({ content }: AboutViewProps) => {
   const buttonLabel = content.aboutButtonLabel ?? "View";
+  const [isExiting, setIsExiting] = useState(false);
+
+  useEffect(() => {
+    const handleTransition = () => setIsExiting(true);
+    window.addEventListener("page-transition-start", handleTransition);
+    return () => {
+      window.removeEventListener("page-transition-start", handleTransition);
+    };
+  }, []);
 
   return (
-    <section className={styles.aboutView}>
+    <section
+      className={`${styles.aboutView} ${isExiting ? styles.isExiting : ""}`}
+    >
       <div className={styles.container}>
         {content.aboutSectionA ? (
           <div className={styles.block}>
@@ -59,12 +74,19 @@ const AboutView = ({ content }: AboutViewProps) => {
             ) : null}
             {content.aboutSectionA.body ? (
               <div className={styles.bodyWrap}>
-                <p className={`${styles.body} ${bebas.className}`}>
+                <p
+                  className={`${styles.body} ${styles.delayedText} ${bebas.className}`}
+                >
                   {content.aboutSectionA.body}
                 </p>
               </div>
             ) : null}
-            <TransitionLink className={styles.viewButton} href="/about/aboutA">
+            <TransitionLink
+              className={`${styles.viewButton} ${styles.delayedText}`}
+              href="/about/aboutA"
+              beforeTransition={() => setIsExiting(true)}
+              delayMs={100}
+            >
               <span className={styles.buttonLg}>
                 <span className={styles.buttonSl} aria-hidden="true" />
                 <span className={styles.buttonText}>{buttonLabel}</span>
@@ -97,12 +119,19 @@ const AboutView = ({ content }: AboutViewProps) => {
             ) : null}
             {content.aboutSectionB.body ? (
               <div className={styles.bodyWrap}>
-                <p className={`${styles.body} ${bebas.className}`}>
+                <p
+                  className={`${styles.body} ${styles.delayedText} ${bebas.className}`}
+                >
                   {content.aboutSectionB.body}
                 </p>
               </div>
             ) : null}
-            <TransitionLink className={styles.viewButton} href="/about/aboutB">
+            <TransitionLink
+              className={`${styles.viewButton} ${styles.delayedText}`}
+              href="/about/aboutB"
+              beforeTransition={() => setIsExiting(true)}
+              delayMs={100}
+            >
               <span className={styles.buttonLg}>
                 <span className={styles.buttonSl} aria-hidden="true" />
                 <span className={styles.buttonText}>{buttonLabel}</span>
@@ -135,12 +164,19 @@ const AboutView = ({ content }: AboutViewProps) => {
             ) : null}
             {content.aboutSectionC.body ? (
               <div className={styles.bodyWrap}>
-                <p className={`${styles.body} ${bebas.className}`}>
+                <p
+                  className={`${styles.body} ${styles.delayedText} ${bebas.className}`}
+                >
                   {content.aboutSectionC.body}
                 </p>
               </div>
             ) : null}
-            <TransitionLink className={styles.viewButton} href="/about/aboutC">
+            <TransitionLink
+              className={`${styles.viewButton} ${styles.delayedText}`}
+              href="/about/aboutC"
+              beforeTransition={() => setIsExiting(true)}
+              delayMs={100}
+            >
               <span className={styles.buttonLg}>
                 <span className={styles.buttonSl} aria-hidden="true" />
                 <span className={styles.buttonText}>{buttonLabel}</span>

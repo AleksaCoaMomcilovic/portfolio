@@ -42,6 +42,7 @@ export default function NavBar() {
             key={link.label}
             href={link.href}
             className={linkClass(link.href, "", styles.activeNavLink)}
+            delayMs={100}
           >
             <ScrambleText text={link.label} />
           </TransitionLink>
