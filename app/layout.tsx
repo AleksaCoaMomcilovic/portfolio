@@ -37,8 +37,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={alumni.className}>
+    <html lang="en" suppressHydrationWarning>
+      <body className={alumni.className} suppressHydrationWarning>
         <PageTransition>
           <header>
             <NavBar />
