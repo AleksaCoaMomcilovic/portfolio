@@ -61,6 +61,41 @@ type WorkPageQueryResult = {
   };
 };
 
+type WorkHeadingBodyGalleryCollection = NonNullable<
+  WorkPageQueryResult["headingBodyGalleryCollection"]
+>;
+type WorkHeadingBodyGalleryItem = NonNullable<
+  WorkHeadingBodyGalleryCollection["items"]
+>[number];
+type WorkHeadingBodyGalleryIonCollection = NonNullable<
+  WorkPageQueryResult["headingBodyGalleryIonCollection"]
+>;
+type WorkHeadingBodyGalleryIonItem = NonNullable<
+  WorkHeadingBodyGalleryIonCollection["items"]
+>[number];
+type WorkHeadingBodyGalleryWaterfrontCollection = NonNullable<
+  WorkPageQueryResult["headingBodyGalleryWaterfrontCollection"]
+>;
+type WorkHeadingBodyGalleryWaterfrontItem = NonNullable<
+  WorkHeadingBodyGalleryWaterfrontCollection["items"]
+>[number];
+type WorkHeadingBodyCollection = NonNullable<
+  WorkPageQueryResult["headingBodyCollection"]
+>;
+type WorkHeadingBodyItem = NonNullable<WorkHeadingBodyCollection["items"]>[number];
+type WorkHeadingBodyIonCollection = NonNullable<
+  WorkPageQueryResult["headingBodyIonCollection"]
+>;
+type WorkHeadingBodyIonItem = NonNullable<
+  WorkHeadingBodyIonCollection["items"]
+>[number];
+type WorkHeadingBodyWaterfrontCollection = NonNullable<
+  WorkPageQueryResult["headingBodyWaterfrontCollection"]
+>;
+type WorkHeadingBodyWaterfrontItem = NonNullable<
+  WorkHeadingBodyWaterfrontCollection["items"]
+>[number];
+
 const WORK_PAGE_QUERY = `
   query WorkPage($preview: Boolean = false) {
     headingBodyGalleryCollection(limit: 1, preview: $preview) {
@@ -125,7 +160,7 @@ const WORK_PAGE_QUERY = `
 `;
 
 function mapHeadingBodyGalleryContent(
-  entry?: WorkPageQueryResult["headingBodyGalleryCollection"]["items"][number],
+  entry?: WorkHeadingBodyGalleryItem,
 ): HeadingBodyGalleryContent | null {
   if (!entry) return null;
 
@@ -137,7 +172,7 @@ function mapHeadingBodyGalleryContent(
 }
 
 function mapHeadingBodyGalleryIonContent(
-  entry?: WorkPageQueryResult["headingBodyGalleryIonCollection"]["items"][number],
+  entry?: WorkHeadingBodyGalleryIonItem,
 ): HeadingBodyGalleryContent | null {
   if (!entry) return null;
 
@@ -149,7 +184,7 @@ function mapHeadingBodyGalleryIonContent(
 }
 
 function mapHeadingBodyGalleryWaterfrontContent(
-  entry?: WorkPageQueryResult["headingBodyGalleryWaterfrontCollection"]["items"][number],
+  entry?: WorkHeadingBodyGalleryWaterfrontItem,
 ): HeadingBodyGalleryContent | null {
   if (!entry) return null;
 
@@ -161,7 +196,7 @@ function mapHeadingBodyGalleryWaterfrontContent(
 }
 
 function mapHeadingBodyContent(
-  entry?: WorkPageQueryResult["headingBodyCollection"]["items"][number],
+  entry?: WorkHeadingBodyItem,
 ): HeadingBodyContent | null {
   if (!entry) return null;
 
@@ -172,7 +207,7 @@ function mapHeadingBodyContent(
 }
 
 function mapHeadingBodyIonContent(
-  entry?: WorkPageQueryResult["headingBodyIonCollection"]["items"][number],
+  entry?: WorkHeadingBodyIonItem,
 ): HeadingBodyContent | null {
   if (!entry) return null;
 
@@ -183,7 +218,7 @@ function mapHeadingBodyIonContent(
 }
 
 function mapHeadingBodyWaterfrontContent(
-  entry?: WorkPageQueryResult["headingBodyWaterfrontCollection"]["items"][number],
+  entry?: WorkHeadingBodyWaterfrontItem,
 ): HeadingBodyContent | null {
   if (!entry) return null;
 

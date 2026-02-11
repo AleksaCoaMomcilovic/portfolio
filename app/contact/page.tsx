@@ -14,6 +14,13 @@ type ContactPageQueryResult = {
   };
 };
 
+type ContactHeadingButtonCollection = NonNullable<
+  ContactPageQueryResult["headingButtonContactpageCollection"]
+>;
+type ContactHeadingButtonItem = NonNullable<
+  ContactHeadingButtonCollection["items"]
+>[number];
+
 const CONTACT_PAGE_QUERY = `
   query ContactPage($preview: Boolean = false) {
     headingButtonContactpageCollection(limit: 1, preview: $preview) {
@@ -26,7 +33,7 @@ const CONTACT_PAGE_QUERY = `
 `;
 
 function mapHeadingButtonContent(
-  entry?: ContactPageQueryResult["headingButtonContactpageCollection"]["items"][number],
+  entry?: ContactHeadingButtonItem,
 ): HeadingButtonContent | null {
   if (!entry) return null;
 

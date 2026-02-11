@@ -21,6 +21,11 @@ type AboutBQueryResult = {
   };
 };
 
+type AboutBCollection = NonNullable<
+  AboutBQueryResult["headingSubheadingBodyGalleryB1Collection"]
+>;
+type AboutBItem = NonNullable<AboutBCollection["items"]>[number];
+
 const ABOUT_B_QUERY = `
   query AboutB($preview: Boolean = false) {
     headingSubheadingBodyGalleryB1Collection(limit: 1, preview: $preview) {
@@ -41,7 +46,7 @@ const ABOUT_B_QUERY = `
 `;
 
 function mapAboutBContent(
-  entry?: AboutBQueryResult["headingSubheadingBodyGalleryB1Collection"]["items"][number],
+  entry?: AboutBItem,
 ): HeadingSubheadingBodyGalleryContent | null {
   if (!entry) return null;
 

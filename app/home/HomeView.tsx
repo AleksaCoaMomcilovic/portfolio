@@ -2,15 +2,10 @@
 
 import type { HomePageContent } from "../../types/pageContent.types";
 import styles from "./styles.module.scss";
-import { Alfa_Slab_One, Bebas_Neue } from "next/font/google";
+import { Bebas_Neue } from "next/font/google";
 import TransitionLink from "@/components/TransitionLink/TransitionLink";
 import ScrambleText from "@/components/ScrambleText/ScrambleText";
 import { useState } from "react";
-
-const alfa = Alfa_Slab_One({
-  weight: "400",
-  subsets: ["latin"],
-});
 
 const bebas = Bebas_Neue({
   weight: "400",

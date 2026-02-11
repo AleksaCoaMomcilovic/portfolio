@@ -40,6 +40,25 @@ type HomePageQueryResult = {
   };
 };
 
+type HomeGalleryCollection = NonNullable<
+  HomePageQueryResult["galleryHomeCollection"]
+>;
+type HomeGalleryItem = NonNullable<HomeGalleryCollection["items"]>[number];
+type HomeHeadingSubheadingBodyCollection = NonNullable<
+  HomePageQueryResult["headingSubheadingBodyHomeCollection"]
+>;
+type HomeHeadingSubheadingBodyItem = NonNullable<
+  HomeHeadingSubheadingBodyCollection["items"]
+>[number];
+type HomeHeadingSubheadingBodyButtonCollection = NonNullable<
+  HomePageQueryResult["headingSubheadingBodyButtonHomeCollection"]
+>;
+type HomeHeadingSubheadingBodyButtonItem = NonNullable<
+  HomeHeadingSubheadingBodyButtonCollection["items"]
+>[number];
+type HomeBodyCollection = NonNullable<HomePageQueryResult["bodyHomeCollection"]>;
+type HomeBodyItem = NonNullable<HomeBodyCollection["items"]>[number];
+
 const HOME_PAGE_QUERY = `
   query HomePage($preview: Boolean = false) {
     galleryHomeCollection(limit: 1, preview: $preview) {
@@ -75,7 +94,7 @@ const HOME_PAGE_QUERY = `
 `;
 
 function mapHeadingSubheadingBodyContent(
-  entry?: HomePageQueryResult["headingSubheadingBodyHomeCollection"]["items"][number],
+  entry?: HomeHeadingSubheadingBodyItem,
 ): HeadingSubheadingBodyContent | null {
   if (!entry) return null;
 
@@ -87,7 +106,7 @@ function mapHeadingSubheadingBodyContent(
 }
 
 function mapHeadingSubheadingBodyButtonContent(
-  entry?: HomePageQueryResult["headingSubheadingBodyButtonHomeCollection"]["items"][number],
+  entry?: HomeHeadingSubheadingBodyButtonItem,
 ): HeadingSubheadingBodyButtonContent | null {
   if (!entry) return null;
 
@@ -100,7 +119,7 @@ function mapHeadingSubheadingBodyButtonContent(
 }
 
 function mapBodyContent(
-  entry?: HomePageQueryResult["bodyHomeCollection"]["items"][number],
+  entry?: HomeBodyItem,
 ): BodyContent | null {
   if (!entry) return null;
 
@@ -110,7 +129,7 @@ function mapBodyContent(
 }
 
 function mapGalleryContent(
-  entry?: HomePageQueryResult["galleryHomeCollection"]["items"][number],
+  entry?: HomeGalleryItem,
 ): GalleryContent | null {
   if (!entry) return null;
 

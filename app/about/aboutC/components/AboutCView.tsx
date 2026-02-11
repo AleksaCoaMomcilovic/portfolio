@@ -27,9 +27,8 @@ function getImageAlt(
 }
 
 const AboutCView = ({ content }: AboutCViewProps) => {
-  if (!content) return null;
-
   const [isExiting, setIsExiting] = useState(false);
+  if (!content) return null;
 
   return (
     <section

@@ -126,7 +126,9 @@ const ContactView = ({ content }: ContactViewProps) => {
           </div>
 
           {status === "success" && (
-            <p className={styles.successMessage}>Thanks! I'll get back to you.</p>
+            <p className={styles.successMessage}>
+              Thanks! I&apos;ll get back to you.
+            </p>
           )}
           {status === "error" && (
             <p className={styles.errorMessage}>{errorMessage}</p>
