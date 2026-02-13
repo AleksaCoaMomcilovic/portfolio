@@ -44,31 +44,33 @@ const AboutBView = ({ content }: AboutBViewProps) => {
             alt={getImageAlt(content.image, "About B image")}
             priority
           />
-          {content.heading ? (
-            <h1
-              className={`${styles.heading} ${styles.delayedText} ${bebas.className}`}
-            >
-              {content.heading}
-            </h1>
-          ) : null}
         </div>
       ) : null}
       <div className={styles.textBlock}>
-        {content.subheading ? (
-          <h2 className={`${styles.subheading} ${styles.delayedText}`}>
-            {content.subheading}
-          </h2>
-        ) : null}
-        {content.body ? (
-          <TransitionLink
-            className={`${styles.backLink} ${styles.body} ${styles.delayedText} ${bebas.className}`}
-            href="/about"
-            beforeTransition={() => setIsExiting(true)}
-            delayMs={100}
+        {content.heading ? (
+          <h1
+            className={`${styles.heading} ${styles.delayedText} ${bebas.className}`}
           >
-            {content.body}
-          </TransitionLink>
+            {content.heading}
+          </h1>
         ) : null}
+        <div className={styles.bodyGroup}>
+          {content.subheading ? (
+            <h2 className={`${styles.subheading} ${styles.delayedText}`}>
+              {content.subheading}
+            </h2>
+          ) : null}
+          {content.body ? (
+            <TransitionLink
+              className={`${styles.backLink} ${styles.body} ${styles.delayedText} ${bebas.className}`}
+              href="/about"
+              beforeTransition={() => setIsExiting(true)}
+              delayMs={100}
+            >
+              {content.body}
+            </TransitionLink>
+          ) : null}
+        </div>
       </div>
     </section>
   );

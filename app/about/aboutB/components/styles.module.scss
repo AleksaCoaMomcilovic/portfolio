@@ -1,51 +1,60 @@
 .section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  column-gap: 48px;
+  align-items: start;
+  justify-items: center;
+  width: 89%;
+  margin: 0 auto;
+  padding-top: 50px;
+  min-height: 100vh;
   position: relative;
 }
 .imageWrap {
-  position: relative;
-  width: 89%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: contents;
 }
 .image {
+  grid-column: 1 / -1;
   object-fit: cover;
   object-position: center top;
-  display: flex;
-  height: 70vh;
+  display: block;
+  width: 100%;
+  height: 55vh;
 }
 
 .heading {
-  position: absolute;
-  inset: 50% 24px auto 24px;
-  transform: translateY(-50%);
-  text-align: center;
-  color: #dfdb1d;
-  font-size: 6rem;
-  letter-spacing: 0.08em;
   margin: 0;
+  color: #fff;
+  font-size: 3.5rem;
+  letter-spacing: 0.07em;
+  text-align: center;
+  align-self: center;
+  margin-bottom: 100px;
 }
+
 .textBlock {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 16px;
+  width: 100%;
+  margin-top: 0;
+  font-size: 3.5rem;
+}
+
+.bodyGroup {
+  grid-column: 2 / 3;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  width: 90%;
+  gap: 50px;
 }
 
 .backLink {
-  position: absolute;
-  left: 6%;
-  bottom: 5%;
   display: inline-flex;
   align-items: center;
   padding-left: 28px;
-  font-size: 5rem;
+  font-size: 1rem;
   color: #fff;
 }
 
@@ -62,8 +71,8 @@
 
 .subheading {
   margin: 0;
-  font-size: 1.6rem;
-  text-align: center;
+  font-size: 1.7rem;
+  text-align: left;
 }
 
 .backLink.body {
@@ -73,7 +82,8 @@
 .body {
   margin: 0;
   font-size: 1rem;
-  text-align: center;
+  text-align: justify;
+  text-justify: inter-word;
   line-height: 1.6;
 }
 
@@ -110,22 +120,137 @@
 }
 
 @media (max-width: 1280px) {
+  .heading {
+    font-size: 3rem;
+  }
+
+  .subheading {
+    font-size: 1.5rem;
+  }
+
+  .backLink.body {
+    font-size: 1.8rem;
+  }
+
+  .body {
+    font-size: 0.95rem;
+  }
 }
 
 @media (max-width: 1024px) {
+  .heading {
+    font-size: 2.6rem;
+  }
+
+  .subheading {
+    font-size: 1.4rem;
+  }
+
+  .backLink.body {
+    font-size: 1.6rem;
+  }
+
+  .body {
+    font-size: 0.9rem;
+  }
 }
 
 @media (max-width: 940px) {
+  .heading {
+    font-size: 2.3rem;
+  }
+
+  .subheading {
+    font-size: 1.3rem;
+  }
+
+  .backLink.body {
+    font-size: 1.5rem;
+  }
+
+  .body {
+    font-size: 0.88rem;
+  }
+
+  .image {
+    grid-column: 1 / -1;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    width: 100%;
+    height: 40vh;
+    margin-bottom: -150px;
+  }
 }
 
 @media (max-width: 820px) {
+  .heading {
+    font-size: 2.1rem;
+  }
+
+  .subheading {
+    font-size: 1.2rem;
+  }
+
+  .backLink.body {
+    font-size: 1.4rem;
+  }
+
+  .body {
+    font-size: 0.85rem;
+  }
 }
 
 @media (max-width: 768px) {
+  .heading {
+    font-size: 2rem;
+  }
+
+  .subheading {
+    font-size: 1.1rem;
+  }
+
+  .backLink.body {
+    font-size: 1.3rem;
+  }
+
+  .body {
+    font-size: 0.82rem;
+  }
 }
 
 @media (max-width: 568px) {
+  .heading {
+    font-size: 1.7rem;
+  }
+
+  .subheading {
+    font-size: 1rem;
+  }
+
+  .backLink.body {
+    font-size: 1.15rem;
+  }
+
+  .body {
+    font-size: 0.78rem;
+  }
 }
 
 @media (max-width: 480px) {
+  .heading {
+    font-size: 1.5rem;
+  }
+
+  .subheading {
+    font-size: 0.95rem;
+  }
+
+  .backLink.body {
+    font-size: 1.05rem;
+  }
+
+  .body {
+    font-size: 0.75rem;
+  }
 }
