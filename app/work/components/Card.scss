@@ -116,9 +116,7 @@
 
 .work-card__reset {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 1;
+
   border: 0;
   padding-left: 60px;
   padding-top: 30px;
@@ -212,23 +210,25 @@
 
 @media (max-width: 940px) {
   .work-card__content h3 {
-    font-size: 6.2rem;
+    font-size: 5.6rem;
   }
 
   .work-card__content p {
-    font-size: 2.1rem;
+    font-size: 1.9rem;
   }
 
   .work-card__reset {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 
   .work-stage__side h4 {
-    font-size: 2.1rem;
+    font-size: 1.9rem;
+    margin-bottom: 0;
+    margin-top: 80px;
   }
 
   .work-stage__side p {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
   }
 }
 
@@ -242,11 +242,13 @@
   }
 
   .work-card__reset {
-    font-size: 0.9rem;
+    font-size: 1rem;
   }
 
   .work-stage__side h4 {
     font-size: 1.9rem;
+    margin-bottom: 0;
+    margin-top: 80px;
   }
 
   .work-stage__side p {
@@ -264,7 +266,8 @@
   }
 
   .work-card__reset {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
+    top: -20px;
   }
 
   .work-stage__side h4 {
@@ -272,13 +275,35 @@
   }
 
   .work-stage__side p {
-    font-size: 0.95rem;
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 650px) {
+  .work-card__content h3 {
+    font-size: 4rem;
+  }
+
+  .work-card__content p {
+    font-size: 1.4rem;
+  }
+
+  .work-card__reset {
+    font-size: 0.8rem;
+    top: -20px;
+  }
+
+  .work-stage__side h4 {
+    font-size: 1.4rem;
+  }
+
+  .work-stage__side p {
+    font-size: 1rem;
   }
 }
 
 @media (max-width: 568px) {
   .work-card__content h3 {
-    font-size: 4rem;
+    font-size: 3rem;
   }
 
   .work-card__content p {
