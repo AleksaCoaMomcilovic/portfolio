@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ContentfulVideo } from "../../../types/pageContent.types";
 import "./Card.scss";
 
@@ -26,21 +26,56 @@ const Card = ({
   linkUrl,
 }: CardProps) => {
   const [collapsed, setCollapsed] = useState(false);
+  const [isClickSmall, setIsClickSmall] = useState(false);
+  const [isTextSmall, setIsTextSmall] = useState(false);
+
+  useEffect(() => {
+    const textQuery = window.matchMedia("(max-width: 768px)");
+    const clickQuery = window.matchMedia("(max-width: 650px)");
+
+    const handleTextChange = (
+      event: MediaQueryListEvent | MediaQueryList
+    ) => {
+      setIsTextSmall(event.matches);
+    };
+
+    const handleClickChange = (
+      event: MediaQueryListEvent | MediaQueryList
+    ) => {
+      setIsClickSmall(event.matches);
+    };
+
+    handleTextChange(textQuery);
+    handleClickChange(clickQuery);
+
+    textQuery.addEventListener("change", handleTextChange);
+    clickQuery.addEventListener("change", handleClickChange);
+    return () => {
+      textQuery.removeEventListener("change", handleTextChange);
+      clickQuery.removeEventListener("change", handleClickChange);
+    };
+  }, []);
 
   const handleCollapse = () => {
+    if (isClickSmall) {
+      return;
+    }
     if (!collapsed) {
       setCollapsed(true);
     }
   };
 
   const handleExpand = () => {
+    if (isClickSmall) {
+      return;
+    }
     if (collapsed) {
       setCollapsed(false);
     }
   };
 
   const handleCardClick = () => {
-    if (collapsed) {
+    if (isClickSmall || collapsed) {
       const targetUrl = linkUrl || "https://www.hidonix.com/";
       window.open(targetUrl, "_blank", "noopener,noreferrer");
       return;
@@ -74,8 +109,17 @@ const Card = ({
         </span>
         <span className="work-card__overlay" aria-hidden="true" />
         <span className="work-card__content">
-          {heading ? <h3>{heading}</h3> : null}
-          {body ? <p>{body}</p> : null}
+          {isTextSmall ? (
+            <>
+              {sideHeading ? <h3>{sideHeading}</h3> : null}
+              {sideBody ? <p>{sideBody}</p> : null}
+            </>
+          ) : (
+            <>
+              {heading ? <h3>{heading}</h3> : null}
+              {body ? <p>{body}</p> : null}
+            </>
+          )}
         </span>
       </div>
       <button
